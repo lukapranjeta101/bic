@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <title>Built In Cleveland</title>
+  <style>
+    :root {
+      --overlay: rgba(8, 18, 28, 0.5);
+      --text: #f4f7fa;
+      --accent: #ffb347;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      color: var(--text);
+      background: #0b1219;
+      min-height: 100vh;
+    }
+
+    .site-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      padding: 0.45rem 0;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0));
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 0.85rem;
+    }
+
+    .header-logo {
+      width: clamp(58px, 8vw, 90px);
+      height: auto;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4));
+    }
+
+    .site-nav {
+      display: flex;
+      gap: 0.55rem;
+    }
+
+    .site-nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.84rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.1rem;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 2rem;
+      background:
+        linear-gradient(var(--overlay), var(--overlay)),
+        url("./skyline.jpg") center / cover no-repeat;
+    }
+
+    .hero-content {
+      max-width: 720px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 4rem);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      text-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    p {
+      margin-top: 0.85rem;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: #e8edf2;
+    }
+
+    .countdown {
+      margin-top: 6.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(0.9rem, 1.8vw, 1.5rem);
+      font-size: clamp(1rem, 1.7vw, 1.25rem);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .count-unit {
+      display: inline-flex;
+      gap: 0.45rem;
+      align-items: baseline;
+      color: #ffffff;
+      min-width: 6.5rem;
+      justify-content: center;
+    }
+
+    .count-unit strong {
+      font-size: 1.35em;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .count-unit span {
+      opacity: 0.82;
+      font-size: 0.72em;
+      letter-spacing: 0.06em;
+    }
+
+    .dot {
+      color: #ffffff;
+    }
+
+    .section {
+      padding: clamp(3rem, 8vw, 5.5rem) clamp(0.25rem, 0.8vw, 0.6rem);
+    }
+
+    .section-inner {
+      max-width: 1540px;
+      margin: 0 auto;
+      background: transparent;
+      border: 0;
+      padding: clamp(0.75rem, 1.4vw, 1rem);
+    }
+
+    .section h2 {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      margin-bottom: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    #reserve-a-seat {
+      background: #ffffff;
+      color: #0d0d0d;
+    }
+
+    .feature-copy {
+      margin-top: 0.4rem;
+      font-size: clamp(1.55rem, 3.4vw, 3.35rem);
+      line-height: 1.14;
+      max-width: 46ch;
+    }
+
+    .jcu-logo {
+      display: block;
+      margin-top: 1.1rem;
+      margin-left: auto;
+      margin-right: auto;
+      width: clamp(130px, 16vw, 210px);
+      height: auto;
+    }
+
+    .feature-copy .read-word {
+      color: #9a9a9a;
+      transition: color 140ms linear;
+    }
+
+    .reserve-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: clamp(1.5rem, 4vw, 3.5rem);
+      align-items: center;
+      min-height: 70vh;
+    }
+
+    .reserve-left h2 {
+      color: #161616;
+    }
+
+    .reserve-right {
+      width: 100%;
+      min-width: 340px;
+      min-height: clamp(280px, 40vw, 560px);
+      border-radius: 12px;
+      border: 1px solid #d9d9d9;
+      background: #ffffff;
+      overflow: hidden;
+      transform: scale(1);
+      transform-origin: center;
+      transition: transform 360ms ease, box-shadow 360ms ease;
+    }
+
+    .reserve-right:hover,
+    .reserve-right:focus-within {
+      transform: scale(1.045);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.24);
+    }
+
+    .reserve-right-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .speaker-caption {
+      margin-top: 0.55rem;
+      text-align: center;
+      color: #1a1a1a;
+      font-size: 0.92rem;
+      letter-spacing: 0.01em;
+    }
+
+    .reserve-image-trigger {
+      width: 100%;
+      height: 100%;
+      min-height: inherit;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      display: block;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .reserve-image-trigger:hover,
+    .reserve-image-trigger:focus-visible {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M23 5.5V1h-3v10h-1V0h-3v11h-1V1h-3v10h-1V4h-3v13.17l.59.58L13 22.17V24h8v-2.17l4.41-4.41c.38-.38.59-.88.59-1.42V8.5c0-1.1-.9-2-2-2z'/%3E%3C/svg%3E") 4 2, pointer;
+    }
+
+    .speaker-image {
+      width: 100%;
+      height: 100%;
+      min-height: inherit;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .reserve-image-trigger:focus-visible {
+      outline: 2px solid #1a1a1a;
+      outline-offset: -2px;
+    }
+
+    .photo-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+    }
+
+    .photo-modal[hidden] {
+      display: none;
+    }
+
+    .photo-modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(2px);
+    }
+
+    .photo-modal-content {
+      position: relative;
+      max-width: 860px;
+      width: min(860px, 100%);
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 14px;
+      padding: clamp(1rem, 2.3vw, 1.8rem);
+      color: #0d0d0d;
+      line-height: 1.52;
+      font-size: clamp(1rem, 1.25vw, 1.15rem);
+    }
+
+    .photo-modal-content h3 {
+      margin: 0 0 0.45rem;
+      font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+      letter-spacing: 0.02em;
+    }
+
+    .photo-modal-content p {
+      margin: 0;
+      color: #0d0d0d;
+      font-size: inherit;
+    }
+
+    .photo-modal-action {
+      margin-top: 1rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .photo-modal-link {
+      display: inline-block;
+      text-decoration: none;
+      background: #0d0d0d;
+      color: #ffffff;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .photo-modal-close {
+      position: absolute;
+      top: 0.55rem;
+      right: 0.55rem;
+      border: 0;
+      background: transparent;
+      color: #0d0d0d;
+      font-size: 1.45rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0.2rem 0.35rem;
+    }
+
+    @media (max-width: 900px) {
+      .reserve-layout {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .reserve-right {
+        min-width: 0;
+        min-height: 220px;
+      }
+
+      .countdown {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 4.5rem;
+        gap: 0.85rem 1.1rem;
+      }
+    }
+
+    .next-section {
+      background: #0b2343;
+      color: #ffffff;
+      padding: clamp(3rem, 8vw, 5.5rem) clamp(0.25rem, 0.8vw, 0.6rem);
+    }
+
+    .next-section-inner {
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: clamp(0.75rem, 1.4vw, 1rem);
+      min-height: 48vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .series-title {
+      font-size: clamp(1.5rem, 2.8vw, 2.3rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+      color: #f4f4f4;
+      text-align: center;
+    }
+
+    .series-intro {
+      margin: 0 0 clamp(1.2rem, 2.2vw, 1.9rem);
+      text-align: center;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+      max-width: 880px;
+      line-height: 1.45;
+    }
+
+    .series-list {
+      list-style: none;
+      display: grid;
+      gap: 0.9rem;
+      max-width: 1280px;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+    }
+
+    .series-item {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.02);
+      line-height: 1.35;
+      color: #ececec;
+      overflow: hidden;
+    }
+
+    .series-toggle {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      color: #ececec;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: left;
+      padding: clamp(1.15rem, 2vw, 1.6rem);
+      font-size: clamp(1.2rem, 1.85vw, 1.6rem);
+      cursor: pointer;
+    }
+
+    .series-toggle strong {
+      color: #ffffff;
+      font-weight: 650;
+    }
+
+    .series-arrow {
+      flex-shrink: 0;
+      color: #ffffff;
+      font-size: 1.4rem;
+      line-height: 1;
+      transform: rotate(0deg);
+      transition: transform 180ms ease;
+    }
+
+    .series-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 220ms ease;
+    }
+
+    .series-panel-inner {
+      overflow: hidden;
+      color: #d6d6d6;
+      font-size: clamp(1rem, 1.3vw, 1.18rem);
+      padding: 0 clamp(1.15rem, 2vw, 1.6rem);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: clamp(1rem, 2vw, 1.8rem);
+      align-items: center;
+    }
+
+    .series-copy {
+      text-align: left;
+    }
+
+    .series-description {
+      margin: 0;
+    }
+
+    .series-date {
+      margin: 0.45rem 0 0;
+      color: #ffffff;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .series-image {
+      display: block;
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      max-height: 300px;
+      min-height: 220px;
+      object-fit: cover;
+      object-position: center;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22);
+    }
+
+    .series-item.open .series-arrow {
+      transform: rotate(90deg);
+    }
+
+    .series-item.open .series-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .series-item.open .series-panel-inner {
+      padding-bottom: clamp(1rem, 1.6vw, 1.25rem);
+    }
+
+    @media (max-width: 980px) {
+      .series-panel-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .series-image {
+        min-height: 190px;
+      }
+    }
+
+    .location-section {
+      background: #ffffff;
+      color: #0d0d0d;
+      padding: clamp(3rem, 8vw, 5.5rem) clamp(0.25rem, 0.8vw, 0.6rem);
+    }
+
+    .location-inner {
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: clamp(0.75rem, 1.4vw, 1rem);
+    }
+
+    .location-title {
+      font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 1rem;
+      color: #0d0d0d;
+      text-align: center;
+      width: 50%;
+    }
+
+    .location-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(1rem, 2.3vw, 2rem);
+      align-items: start;
+    }
+
+    .location-map {
+      width: 100%;
+      min-height: 360px;
+      border: 0;
+      border-radius: 12px;
+    }
+
+    .location-copy h3 {
+      margin: 0 0 0.55rem;
+      font-size: clamp(1.1rem, 1.7vw, 1.45rem);
+      color: #121212;
+      text-align: center;
+    }
+
+    .location-copy p {
+      margin: 0.35rem 0;
+      color: #121212;
+      font-size: clamp(1rem, 1.15vw, 1.08rem);
+      text-align: center;
+    }
+
+    .location-link {
+      display: inline-block;
+      margin-top: 0.45rem;
+      color: #0d0d0d;
+      font-size: 0.95rem;
+      text-underline-offset: 2px;
+    }
+
+    .location-copy {
+      text-align: center;
+    }
+
+    .register-section {
+      background: #ffffff;
+      color: #0d0d0d;
+      padding: clamp(2.5rem, 6vw, 4rem) clamp(0.25rem, 0.8vw, 0.6rem) clamp(4rem, 8vw, 6rem);
+    }
+
+    .register-inner {
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: clamp(0.75rem, 1.4vw, 1rem);
+      text-align: center;
+    }
+
+    .register-title {
+      font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.9rem;
+      color: #0d0d0d;
+    }
+
+    .register-button {
+      display: inline-block;
+      text-decoration: none;
+      background: #0d0d0d;
+      color: #ffffff;
+      padding: 0.7rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 900px) {
+      .location-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .location-title {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <img class="header-logo" src="./logo.png" alt="Built In Cleveland logo" />
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#home">Home</a>
+        <a href="#reserve-a-seat">About</a>
+        <a href="#next-section">Series</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <h1>Built In Cleveland<span class="dot">.</span></h1>
+        <p>Connect with Cleveland’s business leaders.</p>
+        <div class="countdown" aria-live="polite" aria-label="Countdown to first series event">
+          <div class="count-unit"><strong id="days">00</strong><span>Days</span></div>
+          <div class="count-unit"><strong id="hours">00</strong><span>Hours</span></div>
+          <div class="count-unit"><strong id="minutes">00</strong><span>Minutes</span></div>
+          <div class="count-unit"><strong id="seconds">00</strong><span>Seconds</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reserve-a-seat">
+      <div class="section-inner">
+        <div class="reserve-layout">
+          <div class="reserve-left">
+            <p class="feature-copy">A John Carroll University production, Built in Cleveland features Cleveland founders, operators, and business leaders, hosted by the Entrepreneurship Team at JCU, with a networking reception to follow — a four-part business series.</p>
+            <img class="jcu-logo" src="./JCU.png" alt="John Carroll University logo" />
+          </div>
+          <div class="reserve-right-wrap">
+            <div class="reserve-right">
+              <button class="reserve-image-trigger" type="button" aria-label="Open photo details" aria-haspopup="dialog" aria-controls="speaker-photo-modal">
+                <img class="speaker-image" src="./speaker.png" alt="Mike McFall speaking at Donahue Auditorium" />
+              </button>
+            </div>
+            <p class="speaker-caption">Mike McFall, co-founder of Biggby Coffee</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="next-section" id="next-section">
+      <div class="next-section-inner">
+        <h2 class="series-title">Series</h2>
+        <p class="series-intro">This is a 4-part speaker panel across different weekends and topics to help you learn and get connected with Cleveland Built business owners and people.</p>
+        <ul class="series-list">
+          <li class="series-item">
+            <button class="series-toggle" type="button" aria-expanded="false" aria-controls="series-panel-1">
+              <span><strong>Venture capital &amp; private equity</strong></span>
+              <span class="series-arrow" aria-hidden="true">›</span>
+            </button>
+            <div class="series-panel" id="series-panel-1" hidden>
+              <div class="series-panel-inner">
+                <div class="series-copy">
+                  <p class="series-description"><strong>Venture Capital &amp; Private Equity</strong><br>Step inside the world of capital - where ideas turn into companies and companies turn into real value. Hear from investors and dealmakers about how they evaluate opportunities, structure deals, and decide where money moves. This is not surface-level - it is a look at what actually happens behind the scenes in venture and private equity, and how you can position yourself to be part of it. Whether you want to raise capital, invest it, or work alongside it, this is where you start building the right connections.</p>
+                  <p class="series-date">Saturday, March 28, 2026 at 7:00 PM</p>
+                </div>
+                <img class="series-image" src="./private.webp" alt="Venture capital and private equity event visual" />
+              </div>
+            </div>
+          </li>
+          <li class="series-item">
+            <button class="series-toggle" type="button" aria-expanded="false" aria-controls="series-panel-2">
+              <span><strong>Entrepreneurial leadership</strong></span>
+              <span class="series-arrow" aria-hidden="true">›</span>
+            </button>
+            <div class="series-panel" id="series-panel-2" hidden>
+              <div class="series-panel-inner">
+                <div class="series-copy">
+                  <p class="series-description"><strong>Entrepreneurial Leadership</strong><br>This event is about what it actually takes to build something from nothing. Hear directly from founders and leaders who have navigated uncertainty, made tough decisions, and built teams that execute. The focus is not theory - it is real stories, real failures, and the mindset required to lead when there is no clear path. You will walk away understanding how great leaders think, act, and inspire others to follow.</p>
+                  <p class="series-date">Saturday, April 4, 2026 at 7:00 PM</p>
+                </div>
+                <img class="series-image" src="./leader.jpg" alt="Entrepreneurial leadership event visual" />
+              </div>
+            </div>
+          </li>
+          <li class="series-item">
+            <button class="series-toggle" type="button" aria-expanded="false" aria-controls="series-panel-3">
+              <span><strong>Hospitality</strong></span>
+              <span class="series-arrow" aria-hidden="true">›</span>
+            </button>
+            <div class="series-panel" id="series-panel-3" hidden>
+              <div class="series-panel-inner">
+                <div class="series-copy">
+                  <p class="series-description"><strong>Hospitality</strong><br>Explore the people and ideas shaping how Cleveland eats, drinks, and connects. From restaurant owners to hospitality operators, this event dives into what it takes to create experiences that people come back to again and again. It is about brand, service, atmosphere, and the business behind it all - plus the opportunity to meet the faces behind some of the city&#39;s most recognized spots.</p>
+                  <p class="series-date">Saturday, April 11, 2026 at 7:00 PM</p>
+                </div>
+                <img class="series-image" src="./Hospitality.png" alt="Hospitality event visual" />
+              </div>
+            </div>
+          </li>
+          <li class="series-item">
+            <button class="series-toggle" type="button" aria-expanded="false" aria-controls="series-panel-4">
+              <span><strong>How to be an operator</strong></span>
+              <span class="series-arrow" aria-hidden="true">›</span>
+            </button>
+            <div class="series-panel" id="series-panel-4" hidden>
+              <div class="series-panel-inner">
+                <div class="series-copy">
+                  <p class="series-description"><strong>How to Be an Operator</strong><br>This is where strategy meets execution. Learn what it really means to run a business day-to-day - from decision-making and problem-solving to managing teams and driving growth. Hear from operators who are in the trenches, making things work behind the scenes, and understand the skills that separate ideas from outcomes. If you want to be the person who actually makes things happen, this is the event to be at.</p>
+                  <p class="series-date">Saturday, April 18, 2026 at 7:00 PM</p>
+                </div>
+                <img class="series-image" src="./operator.webp" alt="Operator event visual" />
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="location-section" id="location">
+      <div class="location-inner">
+        <h2 class="location-title">WHERE?</h2>
+        <div class="location-layout">
+          <iframe
+            class="location-map"
+            title="Map to John Carroll University"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=John+Carroll+University,+University+Heights,+OH&z=15&output=embed">
+          </iframe>
+          <div class="location-copy">
+            <h3>John Carroll University</h3>
+            <p>Donahue Auditorium located inside of Dolan Science Center.</p>
+            <a class="location-link" href="https://www.google.com/maps/place/John+Carroll+University/" target="_blank" rel="noopener noreferrer">Open map in Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="register-section" id="register">
+      <div class="register-inner">
+        <h2 class="register-title">Register</h2>
+        <a class="register-button" href="#">Registry Link</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="photo-modal" id="speaker-photo-modal" role="dialog" aria-modal="true" aria-labelledby="speaker-photo-title" hidden>
+    <div class="photo-modal-backdrop" data-close-photo-modal></div>
+    <div class="photo-modal-content">
+      <button class="photo-modal-close" type="button" aria-label="Close photo details" data-close-photo-modal>×</button>
+      <h3 id="speaker-photo-title">About This Photo</h3>
+      <p>Mike McFall, co-founder of Biggby Coffee, delivered a candid and engaging talk in Donahue Auditorium, challenging traditional ideas of leadership and success. He emphasized breaking down hierarchy in the workplace, encouraging open communication and strong relationships between employees and leadership. McFall highlighted that meaningful relationships and active listening are key drivers of both personal and business success. His transparent, no-nonsense approach left students with practical insights on how to lead, collaborate, and “get things done” in the real world.</p>
+      <div class="photo-modal-action">
+        <a class="photo-modal-link" href="https://carrollnews.org/237782/campus/biggby-co-founder-mike-mcfall-visits-jcu-to-talk-business/" target="_blank" rel="noopener noreferrer">Learn More</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const paragraph = document.querySelector(".feature-copy");
+      const section = document.querySelector("#reserve-a-seat");
+
+      if (!paragraph || !section) return;
+
+      const sourceText = paragraph.textContent.trim();
+      const words = sourceText.split(/\s+/);
+      const fragment = document.createDocumentFragment();
+
+      paragraph.textContent = "";
+      paragraph.setAttribute("aria-label", sourceText);
+
+      words.forEach((word, index) => {
+        const span = document.createElement("span");
+        span.className = "read-word";
+        span.textContent = word;
+        fragment.appendChild(span);
+        if (index < words.length - 1) {
+          fragment.appendChild(document.createTextNode(" "));
+        }
+      });
+
+      paragraph.appendChild(fragment);
+      const wordSpans = paragraph.querySelectorAll(".read-word");
+
+      const gray = [154, 154, 154];
+      const black = [13, 13, 13];
+
+      const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+
+      const updateReadingEffect = () => {
+        const rect = section.getBoundingClientRect();
+        const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+        const start = viewportHeight * 0.52;
+        const end = viewportHeight * 0.08;
+        const progress = clamp((start - rect.top) / (start - end), 0, 1);
+        const revealPosition = progress * wordSpans.length;
+
+        wordSpans.forEach((span, index) => {
+          const intensity = clamp(revealPosition - index, 0, 1);
+          const r = Math.round(gray[0] + (black[0] - gray[0]) * intensity);
+          const g = Math.round(gray[1] + (black[1] - gray[1]) * intensity);
+          const b = Math.round(gray[2] + (black[2] - gray[2]) * intensity);
+          span.style.color = `rgb(${r}, ${g}, ${b})`;
+        });
+      };
+
+      let ticking = false;
+      const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          updateReadingEffect();
+          ticking = false;
+        });
+      };
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      updateReadingEffect();
+
+      const toggles = document.querySelectorAll(".series-toggle");
+      toggles.forEach((toggle) => {
+        toggle.addEventListener("click", () => {
+          const item = toggle.closest(".series-item");
+          const panelId = toggle.getAttribute("aria-controls");
+          const panel = panelId ? document.getElementById(panelId) : null;
+          if (!item || !panel) return;
+
+          const isOpen = item.classList.contains("open");
+          item.classList.toggle("open", !isOpen);
+          toggle.setAttribute("aria-expanded", String(!isOpen));
+          panel.hidden = isOpen;
+        });
+      });
+
+      const daysEl = document.getElementById("days");
+      const hoursEl = document.getElementById("hours");
+      const minutesEl = document.getElementById("minutes");
+      const secondsEl = document.getElementById("seconds");
+
+      const targetDate = new Date("2026-03-28T19:00:00-04:00").getTime();
+      const pad = (value) => String(value).padStart(2, "0");
+
+      const updateCountdown = () => {
+        if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+
+        const now = Date.now();
+        const delta = Math.max(0, targetDate - now);
+
+        const days = Math.floor(delta / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((delta / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((delta / (1000 * 60)) % 60);
+        const seconds = Math.floor((delta / 1000) % 60);
+
+        daysEl.textContent = pad(days);
+        hoursEl.textContent = pad(hours);
+        minutesEl.textContent = pad(minutes);
+        secondsEl.textContent = pad(seconds);
+      };
+
+      updateCountdown();
+      window.setInterval(updateCountdown, 1000);
+
+      const imageTrigger = document.querySelector(".reserve-image-trigger");
+      const photoModal = document.getElementById("speaker-photo-modal");
+      const closePhotoModalEls = document.querySelectorAll("[data-close-photo-modal]");
+
+      if (imageTrigger && photoModal) {
+        const openPhotoModal = () => {
+          photoModal.hidden = false;
+          document.body.style.overflow = "hidden";
+        };
+
+        const closePhotoModal = () => {
+          photoModal.hidden = true;
+          document.body.style.overflow = "";
+        };
+
+        imageTrigger.addEventListener("click", openPhotoModal);
+        closePhotoModalEls.forEach((el) => el.addEventListener("click", closePhotoModal));
+        window.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && !photoModal.hidden) {
+            closePhotoModal();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
